@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Meus Livros</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <h1>📚 Cadastro de Livros</h1>
+
+    <input type="text" id="nomeDoLivro" placeholder="Digite o título">
+    <input type="number" id="anoDeLancamento" placeholder="Digite o ano de lançamento">
+    <input type="number" id="numeroDePaginas" placeholder="Digite o número de páginas">
+    <input type="text" id="nomeDoAutor" placeholder="Digite o nome do autor">
+    <input type="number" id="numeroDePaginasLidas" placeholder="Digite o numero de paginasl lidas">
+
+    <button onclick="adicionarLivro()">Adicionar</button>
+
+    <ul id="listaLivros"></ul>
+
+    <script src="js/livro.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+package com.example.PaginasLidas.api.livro;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
+public record DadosLivro(
+
+        @NotBlank
+        String nomeDoLivro,
+
+        @NotBlank
+        String anoDeLancamento,
+
+        @NotBlank
+        int numeroDePaginas,
+
+        @NotNull
+        TipoDeLivro tipoDeLivro,
+
+        @NotNull
+        String nomeDoAutor,
+
+        Integer numeroDePaginasLidas
+
+        ) {
+}

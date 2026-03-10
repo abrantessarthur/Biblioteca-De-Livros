@@ -1,0 +1,43 @@
+package com.example.PaginasLidas.api.livro;
+
+import jakarta.persistence.*;
+import jakarta.validation.Valid;
+import lombok.AllArgsConstructor;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+
+@Table(name = "livro")
+@Entity(name = "livros")
+@Getter
+@NoArgsConstructor
+@AllArgsConstructor
+@EqualsAndHashCode(of = "id")
+public class Livro {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    private String nomeDoLivro;
+    private String anoDeLancamento;
+    private int numeroDePaginas;
+    private String nomeDoAutor;
+    private Boolean ativo;
+    private Integer numeroDePaginasLidas;
+
+    public Livro(DadosLivro dadosLivro) {
+        this.nomeDoAutor = dadosLivro.nomeDoAutor();
+        this.nomeDoLivro = dadosLivro.nomeDoLivro();
+        this.anoDeLancamento = dadosLivro.anoDeLancamento();
+        this.numeroDePaginas = dadosLivro.numeroDePaginas();
+        this.numeroDePaginasLidas = dadosLivro.numeroDePaginasLidas();
+    }
+
+    public void excluir() {
+        this.ativo = false;
+    }
+
+    public void atualizarInformacoes(@Valid DadosAtualizacaoLivro dadosAtualizacaoLivro) {
+            this.numeroDePaginasLidas = dadosAtualizacaoLivro.numeroDePaginasLidas();
+    }
+}

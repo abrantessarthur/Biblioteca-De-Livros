@@ -59,3 +59,27 @@ public class LivroController {
         return ResponseEntity.ok().build();
     }
 }
+
+/*
+Fácil — bom para praticar o que você já sabe
+Status de leitura — "Não iniciado", "Lendo", "Concluído" com base nas páginas lidas
+Filtrar/ordenar a lista — por título, autor, ano ou progresso
+Validar ano de lançamento — não aceitar ano futuro ou absurdo (ex: ano 999)
+Mensagem de conclusão — quando páginas lidas = total, mostrar "✅ Lido!"
+
+
+Médio — vai te fazer pesquisar coisas novas
+Editar todos os dados do livro, não só páginas lidas — criar um modal de edição
+Busca por nome ou autor — campo de pesquisa que filtra a lista em tempo real
+Paginação — se tiver muitos livros, mostrar 5 por vez com botão "próxima página"
+Avaliação por estrelas — o usuário dá uma nota de 1 a 5 para cada livro
+Gênero/categoria — adicionar um campo de categoria (Romance, Terror, etc.) e filtrar por ela
+
+
+Difícil — vai te desafiar de verdade
+Autenticação — login com usuário e senha usando Spring Security + JWT, cada um vê só seus próprios livros
+Upload de capa — salvar uma imagem da capa do livro no banco ou no sistema de arquivos
+Metas de leitura — "quero ler X livros esse ano", com progresso geral
+Histórico de leitura — registrar quando o usuário atualizou as páginas e mostrar um gráfico de evolução
+Deploy — colocar o projeto no ar de verdade, backend no Railway ou Render, frontend no Vercel ou Netlify
+    */

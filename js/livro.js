@@ -1,29 +1,39 @@
 const url = "http://localhost:8080/livros";
 
 function adicionarLivro() {
-    const inputNome = document.getElementById("nomeDoLivro");
-    const inputAno = document.getElementById("anoDeLancamento");
+    const inputNome    = document.getElementById("nomeDoLivro");
+    const inputAno     = document.getElementById("anoDeLancamento");
     const inputPaginas = document.getElementById("numeroDePaginas");
-    const inputAutor = document.getElementById("nomeDoAutor");
-    const inputLidas = document.getElementById("numeroDePaginasLidas")
+    const inputAutor   = document.getElementById("nomeDoAutor");
+    const inputLidas   = document.getElementById("numeroDePaginasLidas");
 
-    const numeroDePaginasLidas = inputLidas.value.trim();
-    const nomeDoLivro = inputNome.value.trim();
-    const anoDeLancamento = inputAno.value.trim();
-    const numeroDePaginas = inputPaginas.value.trim();
-    const nomeDoAutor = inputAutor.value.trim();
+    const nome       = inputNome.value.trim();
+    const ano        = inputAno.value.trim();
+    const paginas    = Number(inputPaginas.value.trim());
+    const autor      = inputAutor.value.trim();
+    const paginasLidas = Number(inputLidas.value.trim());
 
-    if (!nomeDoLivro || !anoDeLancamento || !numeroDePaginas || !nomeDoAutor) {
+    if (!nome || !ano || !paginas || !autor) {
         alert("Preencha todos os campos!");
         return;
     }
 
+    if (paginasLidas > paginas) {
+        alert(`Páginas lidas (${paginasLidas}) não podem ser maiores que o total (${paginas})!`);
+        return;
+    }
+
+    if(ano > 2026 || ano <= 1000){
+        alert("Ano de lançamento não pode ser maior que 2026 e nem menor que 1000");
+        return;
+    }
+
     const livro = {
-        numeroDePaginasLidas: Number(numeroDePaginasLidas),
-        nomeDoLivro: nomeDoLivro,
-        anoDeLancamento: Number(anoDeLancamento),
-        numeroDePaginas: Number(numeroDePaginas),
-        nomeDoAutor: nomeDoAutor,
+        numeroDePaginasLidas: paginasLidas,
+        nomeDoLivro: nome,
+        anoDeLancamento: Number(ano),
+        numeroDePaginas: paginas,
+        nomeDoAutor: autor,
         ativo: true
     };
 
@@ -33,7 +43,9 @@ function adicionarLivro() {
         body: JSON.stringify(livro)
     })
     .then(response => {
-        if (!response.ok) throw new Error("Erro ao cadastrar");
+        if (!response.ok) {
+            return response.text().then(msg => { throw new Error(msg); });
+        }
         return response.json();
     })
     .then(() => {
@@ -44,28 +56,61 @@ function adicionarLivro() {
         inputLidas.value = "";
         listarLivros();
     })
-    .catch(error => console.error("Erro:", error));
+    .catch(error => alert("Erro: " + error.message));
 }
 
 function listarLivros() {
     fetch(url)
     .then(response => response.json())
-    .then(livros => {
+    .then(data => {
+    const livros = data.content ?? data;
         const lista = document.getElementById("listaLivros");
+        const badge = document.getElementById("countBadge");
         lista.innerHTML = "";
+        badge.textContent = livros.length;
+
+        if (livros.length === 0) {
+            lista.innerHTML = `
+                <div class="empty">
+                    <div class="empty-icon">📖</div>
+                    <p>Nenhum livro cadastrado ainda.</p>
+                </div>`;
+            return;
+        }
 
         livros.forEach(livro => {
-            const item = document.createElement("li");
-            item.innerHTML = `
-                 <b>Nome do livro: ${livro.nomeDoLivro}</b> 
-                (Ano de lançamento: ${livro.anoDeLancamento})
-                Nome do autor: ${livro.nomeDoAutor} 
-                Páginas: ${livro.numeroDePaginas} 
-                Páginas Lidas: ${livro.numeroDePaginasLidas} 
-                <button onclick="deletarLivro(${livro.id})">🗑️</button>
-                <button onclick="alterarNumeroDePaginasLidas(${livro.id})">✏️ Atualizar páginas lidas</button>
-            `;
-            lista.appendChild(item);
+        
+            const li = document.createElement("li");
+            const lidas  = livro.numeroDePaginasLidas ?? 0;
+            const total  = livro.numeroDePaginas ?? 1;
+            const faltam = Math.max(total - lidas, 0);
+            const pct    = total > 0 ? Math.min(Math.round((lidas / total) * 100), 100) : 0;
+            const status = lidas == 0 ? "❌ Não iniciado" : lidas >= total ? "✅ Concluído" : "🔄Em andamento";
+            
+
+            li.innerHTML = `
+                <div class="book-spine"></div>
+    <div class="book-body">
+        <div class="book-title">📖 ${livro.nomeDoLivro}</div>
+        <div class="book-author">✍️ ${livro.nomeDoAutor}</div>
+
+        <div class="book-meta">
+            <span class="meta-chip">📅 ${livro.anoDeLancamento}</span>
+            <span class="meta-chip">📄 ${lidas}/${total} págs</span>
+            <span class="meta-chip">⏳ ${faltam} faltam</span>
+            <span class="meta-chip">${status}</span>
+        </div>
+                    <div class="progress-wrap">
+                        <div class="progress-bar"><div class="fill" style="width:${pct}%"></div></div>
+                        <span class="progress-pct">${pct}%</span>
+                    </div>
+                </div>
+                <div class="book-actions">
+                    <button title="Editar páginas lidas" onclick="alterarNumeroDePaginasLidas(${livro.id})">✏️</button>
+                    <button class="btn-del" title="Remover" onclick="deletarLivro(${livro.id})">🗑️</button>
+                </div>` 
+
+            lista.appendChild(li);
         });
     })
     .catch(error => console.error("Erro ao listar:", error));
@@ -73,25 +118,40 @@ function listarLivros() {
 
 
 function deletarLivro(id) {
+    if (!confirm("Remover este livro?")) return;
     fetch(`${url}/${id}`, { method: "DELETE" })
-    .then(() => listarLivros())
-    .catch(error => console.error("Erro ao deletar:", error));
+    .then(response => {
+        if (!response.ok) throw new Error("Erro ao deletar");
+        listarLivros();
+    })
+    .catch(error => alert("Erro: " + error.message));
 }
 
 function alterarNumeroDePaginasLidas(id) {
     const novasPaginasLidas = prompt("Digite o novo número de páginas lidas:");
-
     if (novasPaginasLidas === null) return;
+
+    const valor = Number(novasPaginasLidas);
+
+    if (isNaN(valor) || valor < 0) {
+        alert("Digite um número válido!");
+        return;
+    }
 
     fetch(`${url}/${id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-            numeroDePaginasLidas: Number(novasPaginasLidas)
-        })
+        body: JSON.stringify({ numeroDePaginasLidas: valor })
     })
-    .then(() => listarLivros())
-    .catch(error => console.error("Erro ao alterar:", error));
+    .then(response => {
+        if (!response.ok) {
+            
+            return response.text().then(msg => { throw new Error(msg); });
+        }
+        listarLivros();
+    })
+    .catch(error => alert("Erro: " + error.message));
 }
+
 
 listarLivros();

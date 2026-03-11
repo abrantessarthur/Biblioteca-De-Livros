@@ -19,7 +19,7 @@ public class Livro {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String nomeDoLivro;
-    private String anoDeLancamento;
+    private int anoDeLancamento;
     private int numeroDePaginas;
     private String nomeDoAutor;
     private Boolean ativo;
@@ -38,6 +38,8 @@ public class Livro {
     }
 
     public void atualizarInformacoes(@Valid DadosAtualizacaoLivro dadosAtualizacaoLivro) {
+        if (dadosAtualizacaoLivro.numeroDePaginasLidas() != null) {
             this.numeroDePaginasLidas = dadosAtualizacaoLivro.numeroDePaginasLidas();
+        }
     }
 }

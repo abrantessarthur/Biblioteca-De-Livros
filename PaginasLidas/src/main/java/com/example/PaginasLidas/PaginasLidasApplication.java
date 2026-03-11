@@ -9,5 +9,4 @@ public class PaginasLidasApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(PaginasLidasApplication.class, args);
 	}
-
 }

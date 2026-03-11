@@ -7,8 +7,8 @@ public record DadosLivro(
         @NotBlank
         String nomeDoLivro,
 
-        @NotBlank
-        String anoDeLancamento,
+        @NotNull
+        int anoDeLancamento,
 
         @NotBlank
         int numeroDePaginas,

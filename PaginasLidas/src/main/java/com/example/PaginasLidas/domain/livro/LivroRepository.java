@@ -1,4 +1,4 @@
-package com.example.PaginasLidas.api.livro;
+package com.example.PaginasLidas.domain.livro;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 

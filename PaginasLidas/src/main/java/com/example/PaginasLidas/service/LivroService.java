@@ -1,9 +1,8 @@
 package com.example.PaginasLidas.service;
 
-import com.example.PaginasLidas.api.livro.DadosAtualizacaoLivro;
-import com.example.PaginasLidas.api.livro.DadosLivro;
-import com.example.PaginasLidas.api.livro.Livro;
-import com.example.PaginasLidas.api.livro.LivroRepository;
+import com.example.PaginasLidas.domain.livro.DadosAtualizacaoLivro;
+import com.example.PaginasLidas.domain.livro.Livro;
+import com.example.PaginasLidas.domain.livro.LivroRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -25,13 +24,10 @@ public class LivroService {
     }
 
     public void validarAtualizacao(Long id, DadosAtualizacaoLivro dados) {
-        // 1. Verificamos se o campo foi enviado no JSON
         if (dados.numeroDePaginasLidas() != null) {
 
             Livro livro = livroRepository.getReferenceById(id);
 
-            // Usamos Integer (com I maiúsculo) para aceitar nulos se necessário,
-            // mas aqui já garantimos que não é nulo no IF acima.
             int paginasNovas = dados.numeroDePaginasLidas();
             int paginasTotal = livro.getNumeroDePaginas();
 
@@ -41,8 +37,6 @@ public class LivroService {
                 );
             }
         }
-
-        // Se dados.numeroDePaginasLidas() for null, ele pula o bloco acima
-        // e permite que a avaliação de estrelas siga em frente!
     }
+
 }

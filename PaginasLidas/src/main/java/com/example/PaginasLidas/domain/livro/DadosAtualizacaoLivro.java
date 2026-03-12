@@ -1,6 +1,4 @@
-package com.example.PaginasLidas.api.livro;
-
-import jakarta.validation.constraints.NotNull;
+package com.example.PaginasLidas.domain.livro;
 
 public record DadosAtualizacaoLivro(
         Integer numeroDePaginasLidas,

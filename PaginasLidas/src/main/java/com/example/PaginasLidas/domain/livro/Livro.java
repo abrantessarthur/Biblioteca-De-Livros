@@ -1,4 +1,4 @@
-package com.example.PaginasLidas.api.livro;
+package com.example.PaginasLidas.domain.livro;
 
 import jakarta.persistence.*;
 import jakarta.validation.Valid;
@@ -24,6 +24,9 @@ public class Livro {
     private String nomeDoAutor;
     private Boolean ativo;
     private Integer numeroDePaginasLidas;
+
+    @Enumerated(EnumType.STRING)
+    private TipoDeLivro tipoDeLivro;
     private Integer avaliacaoEstrelas;
 
     public Livro(DadosLivro dadosLivro) {
@@ -33,6 +36,7 @@ public class Livro {
         this.numeroDePaginas = dadosLivro.numeroDePaginas();
         this.numeroDePaginasLidas = dadosLivro.numeroDePaginasLidas();
         this.avaliacaoEstrelas = dadosLivro.avaliacaoEstrelas();
+        this.tipoDeLivro = dadosLivro.tipoDeLivro();
     }
 
     public void excluir() {

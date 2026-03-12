@@ -42,6 +42,17 @@
             <label>Páginas lidas</label>
             <input type="number" id="numeroDePaginasLidas" placeholder="Ex: 80" min="0">
         </div>
+            <div class="field">
+            <label>Gênero</label>
+            <select id="tipoDeLivro">
+            <option value="ROMANCE">Romance</option>
+            <option value="FICCAO">Ficção</option>
+            <option value="NAOFICCAO">Não Ficção</option>
+            <option value="TECNICO">Técnico</option>
+            <option value="EDUCACIONAL">Educacional</option>
+            <option value="OUTRO">Outro</option>
+</select>
+        </div>
 
         <button class="btn-add" onclick="adicionarLivro()">＋ Adicionar livro</button>
     </div>
@@ -52,12 +63,23 @@
             Biblioteca
             <span class="count-badge" id="countBadge">0</span>
         </h2>
-        <h4>Listar por: </h4>
-        <ul>
-         <p><button ad/p>
-        </ul>
+
+        
+<!--             <div class="filtragem"></div>
+            <label>Por qual gênero deseja filtrar?</label>
+            <select id="tipoDeLivro">
+                <option value="NENHUM">Nenhum</option>
+                <option value="ROMANCE">Romance</option>
+                <option value="FICCAO">Ficção</option>
+                <option value="NAOFICCAO">Não Ficção</option>
+                <option value="TECNICO">Técnico</option>
+                <option value="EDUCACIONAL">Educacional</option>
+                <option value="OUTRO">Outro</option>
+            </select> -->
+           
+
         <ul id="listaLivros"></ul>
-    </div>
+    
 </main>
 
 <script src="js/livro.js"></script>

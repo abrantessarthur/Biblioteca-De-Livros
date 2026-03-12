@@ -6,19 +6,21 @@ function adicionarLivro() {
     const inputPaginas = document.getElementById("numeroDePaginas");
     const inputAutor   = document.getElementById("nomeDoAutor");
     const inputLidas   = document.getElementById("numeroDePaginasLidas");
-    const inputAvaliacao = document.getElementById("avaliacaoEstrelas");
+    const inputTipoDeLivro = document.getElementById("tipoDeLivro")
 
     const nome       = inputNome.value.trim();
     const ano        = inputAno.value.trim();
     const paginas    = Number(inputPaginas.value.trim());
     const autor      = inputAutor.value.trim();
     const paginasLidas = Number(inputLidas.value.trim());
-    const avaliacao = Number(inputAvaliacao.value.trim());
+    const tipoDeLivro = inputTipoDeLivro.value.trim();
+   
 
-    if (!nome || !ano || !paginas || !autor) {
+    if (!nome || !ano || paginas <= 0 || !autor) {
         alert("Preencha todos os campos!");
         return;
     }
+
 
     if (paginasLidas > paginas) {
         alert(`Páginas lidas (${paginasLidas}) não podem ser maiores que o total (${paginas})!`);
@@ -30,14 +32,17 @@ function adicionarLivro() {
         return;
     }
 
-    const livro = {
-        numeroDePaginasLidas: paginasLidas,
-        nomeDoLivro: nome,
-        anoDeLancamento: Number(ano),
-        numeroDePaginas: paginas,
-        nomeDoAutor: autor,
-        ativo: true
-    };
+const livro = {
+    numeroDePaginasLidas: paginasLidas,
+    nomeDoLivro: nome,
+    anoDeLancamento: Number(ano),
+    numeroDePaginas: paginas,
+    nomeDoAutor: autor,
+    tipoDeLivro : tipoDeLivro,
+    ativo: true
+};
+
+console.log(livro);
 
     fetch(url, {
         method: "POST",
@@ -56,6 +61,7 @@ function adicionarLivro() {
         inputPaginas.value = "";
         inputAutor.value = "";
         inputLidas.value = "";
+        inputTipoDeLivro.value = "";
         listarLivros();
     })
     .catch(error => alert("Erro: " + error.message));
@@ -88,7 +94,8 @@ function listarLivros() {
             const faltam = Math.max(total - lidas, 0);
             const pct    = total > 0 ? Math.min(Math.round((lidas / total) * 100), 100) : 0;
             const status = lidas == 0 ? "❌ Não iniciado" : lidas >= total ? "✅ Concluído" : "🔄Em andamento";
-            
+            const estrelas = livro.avaliacaoEstrelas == null ? "Não avaliado" :  "⭐".repeat(livro.avaliacaoEstrelas ?? 0);
+           
   
 
             li.innerHTML = `
@@ -102,6 +109,9 @@ function listarLivros() {
             <span class="meta-chip">📄 ${lidas}/${total} págs</span>
             <span class="meta-chip">⏳ ${faltam} faltam</span>
             <span class="meta-chip">${status}</span>
+            <span class="meta-chip">📚 ${livro.tipoDeLivro}</span>
+            <span class="meta-chip">${estrelas}</span>
+            
         </div>
                     <div class="progress-wrap">
                         <div class="progress-bar"><div class="fill" style="width:${pct}%"></div></div>
@@ -183,6 +193,7 @@ function avaliarLivro(id){
     .catch(error => alert("Erro: " + error.message));
 
 }
+
 
 listarLivros();
 // adawdawdadaw

@@ -124,6 +124,10 @@ main {
     margin-bottom: 14px;
 }
 
+.filtragem{
+    margin-bottom: 10px;
+}
+
 label {
     display: block;
     font-size: 11px;
@@ -132,6 +136,19 @@ label {
     letter-spacing: 0.8px;
     color: var(--text-muted);
     margin-bottom: 5px;
+}
+
+select{
+    display: block;
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 input {

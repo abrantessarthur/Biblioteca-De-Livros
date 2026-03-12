@@ -25,14 +25,24 @@ public class LivroService {
     }
 
     public void validarAtualizacao(Long id, DadosAtualizacaoLivro dados) {
-        Livro livro = livroRepository.getReferenceById(id);
-        int paginasNovas = dados.numeroDePaginasLidas();
-        int paginasTotal = livro.getNumeroDePaginas();
+        // 1. Verificamos se o campo foi enviado no JSON
+        if (dados.numeroDePaginasLidas() != null) {
 
-        if (paginasNovas > paginasTotal) {
-            throw new RuntimeException(
-                    "Páginas lidas (" + paginasNovas + ") não podem ser maiores que o total (" + paginasTotal + ")"
-            );
+            Livro livro = livroRepository.getReferenceById(id);
+
+            // Usamos Integer (com I maiúsculo) para aceitar nulos se necessário,
+            // mas aqui já garantimos que não é nulo no IF acima.
+            int paginasNovas = dados.numeroDePaginasLidas();
+            int paginasTotal = livro.getNumeroDePaginas();
+
+            if (paginasNovas > paginasTotal) {
+                throw new RuntimeException(
+                        "Páginas lidas (" + paginasNovas + ") não podem ser maiores que o total (" + paginasTotal + ")"
+                );
+            }
         }
+
+        // Se dados.numeroDePaginasLidas() for null, ele pula o bloco acima
+        // e permite que a avaliação de estrelas siga em frente!
     }
 }

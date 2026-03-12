@@ -24,6 +24,7 @@ public class Livro {
     private String nomeDoAutor;
     private Boolean ativo;
     private Integer numeroDePaginasLidas;
+    private Integer avaliacaoEstrelas;
 
     public Livro(DadosLivro dadosLivro) {
         this.nomeDoAutor = dadosLivro.nomeDoAutor();
@@ -31,6 +32,7 @@ public class Livro {
         this.anoDeLancamento = dadosLivro.anoDeLancamento();
         this.numeroDePaginas = dadosLivro.numeroDePaginas();
         this.numeroDePaginasLidas = dadosLivro.numeroDePaginasLidas();
+        this.avaliacaoEstrelas = dadosLivro.avaliacaoEstrelas();
     }
 
     public void excluir() {
@@ -40,6 +42,9 @@ public class Livro {
     public void atualizarInformacoes(@Valid DadosAtualizacaoLivro dadosAtualizacaoLivro) {
         if (dadosAtualizacaoLivro.numeroDePaginasLidas() != null) {
             this.numeroDePaginasLidas = dadosAtualizacaoLivro.numeroDePaginasLidas();
+        }
+        if (dadosAtualizacaoLivro.avaliacaoEstrelas() != null) {
+            this.avaliacaoEstrelas = dadosAtualizacaoLivro.avaliacaoEstrelas();
         }
     }
 }

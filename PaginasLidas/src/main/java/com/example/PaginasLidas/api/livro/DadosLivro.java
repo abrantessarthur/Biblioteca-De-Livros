@@ -19,7 +19,9 @@ public record DadosLivro(
         @NotNull
         String nomeDoAutor,
 
-        Integer numeroDePaginasLidas
+        Integer numeroDePaginasLidas,
+
+        Integer avaliacaoEstrelas
 
         ) {
 }

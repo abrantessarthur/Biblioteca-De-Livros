@@ -6,12 +6,14 @@ function adicionarLivro() {
     const inputPaginas = document.getElementById("numeroDePaginas");
     const inputAutor   = document.getElementById("nomeDoAutor");
     const inputLidas   = document.getElementById("numeroDePaginasLidas");
+    const inputAvaliacao = document.getElementById("avaliacaoEstrelas");
 
     const nome       = inputNome.value.trim();
     const ano        = inputAno.value.trim();
     const paginas    = Number(inputPaginas.value.trim());
     const autor      = inputAutor.value.trim();
     const paginasLidas = Number(inputLidas.value.trim());
+    const avaliacao = Number(inputAvaliacao.value.trim());
 
     if (!nome || !ano || !paginas || !autor) {
         alert("Preencha todos os campos!");
@@ -87,6 +89,7 @@ function listarLivros() {
             const pct    = total > 0 ? Math.min(Math.round((lidas / total) * 100), 100) : 0;
             const status = lidas == 0 ? "❌ Não iniciado" : lidas >= total ? "✅ Concluído" : "🔄Em andamento";
             
+  
 
             li.innerHTML = `
                 <div class="book-spine"></div>
@@ -108,6 +111,7 @@ function listarLivros() {
                 <div class="book-actions">
                     <button title="Editar páginas lidas" onclick="alterarNumeroDePaginasLidas(${livro.id})">✏️</button>
                     <button class="btn-del" title="Remover" onclick="deletarLivro(${livro.id})">🗑️</button>
+                    <button title="Avaliar" onclick="avaliarLivro(${livro.id})">⭐</button>
                 </div>` 
 
             lista.appendChild(li);
@@ -153,5 +157,31 @@ function alterarNumeroDePaginasLidas(id) {
     .catch(error => alert("Erro: " + error.message));
 }
 
+function avaliarLivro(id){
+    const avaliarEstrelas = prompt("Em quantas estrelas deseja avaliar(0 a 5)");
+    if(avaliarEstrelas == null) return;
+
+    const valor = Number (avaliarEstrelas);
+
+    if(valor > 5 || valor <0){
+        alert("Escolha um número entre 0 a 5");
+        return;
+    }
+
+       fetch(`${url}/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ avaliacaoEstrelas: valor })
+    })
+        .then(response => {
+        if (!response.ok) {
+            
+            return response.text().then(msg => { throw new Error(msg); });
+        }
+        listarLivros();
+    })
+    .catch(error => alert("Erro: " + error.message));
+
+}
 
 listarLivros();

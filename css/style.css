@@ -100,7 +100,7 @@ main {
     align-items: start;
 }
 
-/* ── FORM CARD ── */
+
 .form-card {
     background: var(--card-bg);
     border: 1px solid var(--border);
@@ -197,7 +197,7 @@ input::placeholder { color: #b8a898; font-size: 13px; }
 
 .btn-add:active { transform: translateY(0); }
 
-/* ── BOOK LIST ── */
+
 .list-section h2 {
     font-family: 'Playfair Display', serif;
     font-size: 1.15em;
@@ -225,7 +225,7 @@ input::placeholder { color: #b8a898; font-size: 13px; }
     gap: 12px;
 }
 
-/* ── BOOK ITEM ── */
+
 #listaLivros li {
     background: var(--card-bg);
     border: 1px solid var(--border);
@@ -332,7 +332,7 @@ input::placeholder { color: #b8a898; font-size: 13px; }
     text-align: right;
 }
 
-/* ── ACTIONS ── */
+
 .book-actions {
     display: flex;
     flex-direction: column;
@@ -355,7 +355,7 @@ input::placeholder { color: #b8a898; font-size: 13px; }
 .book-actions button:hover { background: var(--cream-dark); transform: scale(1.08); }
 .book-actions .btn-del:hover { background: #fdecea; border-color: #e0a0a0; }
 
-/* ── EMPTY STATE ── */
+
 .empty {
     text-align: center;
     padding: 50px 20px;
@@ -365,8 +365,9 @@ input::placeholder { color: #b8a898; font-size: 13px; }
 .empty-icon { font-size: 48px; margin-bottom: 12px; opacity: 0.5; }
 .empty p { font-size: 14px; }
 
-/* ── RESPONSIVE ── */
+
 @media (max-width: 680px) {
     main { grid-template-columns: 1fr; }
     .form-card { position: static; }
 }
+

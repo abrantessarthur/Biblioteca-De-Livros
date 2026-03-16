@@ -1,0 +1,2 @@
+ALTER TABLE livros
+    ADD COLUMN tipo VARCHAR(50);
